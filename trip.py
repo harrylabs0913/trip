@@ -11,13 +11,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 
-# Add parent directory to path for importing ecommerce_core
-ecommerce_core_path = Path(__file__).parent.parent / 'ecommerce-core'
-if str(ecommerce_core_path) not in sys.path:
-    sys.path.insert(0, str(ecommerce_core_path))
-
-# Import from core module directly
-from core import EcommerceBrowser, AuthManager, DataCache
+# Import from bundled ecommerce_core module
+from ecommerce_core import EcommerceBrowser, AuthManager, DataCache
 
 
 class TripBrowser(EcommerceBrowser):

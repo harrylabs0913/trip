@@ -86,10 +86,14 @@ trip login
 
 ## 技术架构
 
-- **框架**: 基于 ecommerce-core 框架
+- **框架**: 内置 ecommerce-core 框架（自包含，无需外部依赖）
 - **浏览器**: Playwright + Chromium
 - **数据缓存**: SQLite
 - **反检测**: 自动化控制特征隐藏
+
+## 依赖说明
+
+本 skill 包含完整的 `ecommerce_core` 框架代码，无需额外安装外部依赖包。所有功能自包含，直接可用。
 
 ## 注意事项
 
