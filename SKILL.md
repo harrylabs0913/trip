@@ -13,7 +13,7 @@
 ## 安装
 
 ```bash
-# 安装依赖
+# 安装 Python 依赖（playwright 等）
 pip install -r requirements.txt
 
 # 安装 Playwright 浏览器
@@ -75,25 +75,37 @@ trip login
 - `--headless`: 无头模式运行（不显示浏览器窗口）
 - `--json`: 以 JSON 格式输出结果
 
-## 数据存储
+## 数据存储与安全
 
-所有数据存储在 `~/.openclaw/data/ecommerce/`:
+**本地数据存储位置：** `~/.openclaw/data/ecommerce/`
 
-- `auth.db` - 登录会话信息
-- `ecommerce.db` - 缓存和价格历史
-- `trip_profile/` - 浏览器配置文件
-- `trip_cookies.json` - Cookie 文件
+| 文件 | 用途 | 安全说明 |
+|------|------|----------|
+| `auth.db` | 登录会话信息 | SQLite 数据库，本地存储 |
+| `ecommerce.db` | 缓存和价格历史 | 不含敏感信息 |
+| `trip_profile/` | 浏览器配置文件 | Playwright 用户数据目录 |
+| `trip_cookies.json` | Cookie 文件 | 可选，用于保持登录状态 |
+
+**安全提示：**
+- 所有数据仅存储在本地，不会上传到任何服务器
+- 建议仅在个人设备上使用，不要在共享设备上保存登录状态
+- 如需清除所有数据，删除 `~/.openclaw/data/ecommerce/` 目录即可
 
 ## 技术架构
 
-- **框架**: 内置 ecommerce-core 框架（自包含，无需外部依赖）
-- **浏览器**: Playwright + Chromium
-- **数据缓存**: SQLite
-- **反检测**: 自动化控制特征隐藏
+- **代码框架**: 内置 `ecommerce_core` 模块（代码自包含，无外部模块依赖）
+- **运行时依赖**: Playwright（浏览器自动化）、aiohttp、Pillow
+- **数据缓存**: SQLite（本地存储）
+- **浏览器**: Chromium via Playwright
 
 ## 依赖说明
 
-本 skill 包含完整的 `ecommerce_core` 框架代码，无需额外安装外部依赖包。所有功能自包含，直接可用。
+**代码层面：** 本 skill 包含完整的 `ecommerce_core/` 框架代码，不依赖外部 Python 模块导入。
+
+**运行时层面：** 需要安装以下 Python 包（见 requirements.txt）：
+- `playwright>=1.40.0` - 浏览器自动化
+- `aiohttp>=3.9.0` - HTTP 客户端
+- `pillow>=10.0.0` - 图像处理
 
 ## 注意事项
 
