@@ -1,3 +1,12 @@
+---
+version: "1.1.0"
+---
+
+---
+name: trip
+description: "CLI tool for Trip.com travel booking - flight search, hotel search, and price monitoring"
+---
+
 # Trip.com (Ctrip) Travel Assistant
 
 Automation tool for Trip.com / Ctrip.com, supporting flight search, hotel search, order management, and price monitoring.
