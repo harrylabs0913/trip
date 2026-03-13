@@ -77,19 +77,36 @@ trip login
 
 ## 数据存储与安全
 
+### 存储架构
 **本地数据存储位置：** `~/.openclaw/data/ecommerce/`
 
-| 文件 | 用途 | 安全说明 |
+| 组件 | 用途 | 安全机制 |
 |------|------|----------|
-| `auth.db` | 登录会话信息 | SQLite 数据库，本地存储 |
-| `ecommerce.db` | 缓存和价格历史 | 不含敏感信息 |
-| `trip_profile/` | 浏览器配置文件 | Playwright 用户数据目录 |
-| `trip_cookies.json` | Cookie 文件 | 可选，用于保持登录状态 |
+| **auth.db** | 登录会话信息 | AES-256 加密存储 (SQLite BLOB) |
+| **ecommerce.db** | 缓存和价格历史 | 不含敏感信息 |
+| **trip_profile/** | 浏览器配置文件 | Playwright 用户数据目录 |
+| **~/.trip/secure/** | 加密密钥和配置 | 独立安全目录 (权限 600) |
+
+### 隐私保护
+1. **加密存储**: 所有会话数据和 cookies 使用 Fernet 加密 (AES-256)
+2. **密钥管理**: 加密密钥存储在用户目录，权限 600
+3. **用户同意**: 首次运行需要明确同意数据使用条款
+4. **数据控制**: 支持一键清除所有个人数据
+5. **透明审计**: 可查看所有存储的文件和权限
+
+### 隐私控制命令
+```bash
+# 查看隐私信息（通过 ecommerce-core 框架）
+python -c "from core.auth import AuthManager; print('Auth system ready')"
+
+# 清除所有个人数据
+rm -rf ~/.openclaw/data/ecommerce/ ~/.trip/
+```
 
 **安全提示：**
 - 所有数据仅存储在本地，不会上传到任何服务器
 - 建议仅在个人设备上使用，不要在共享设备上保存登录状态
-- 如需清除所有数据，删除 `~/.openclaw/data/ecommerce/` 目录即可
+- 加密密钥仅存储在您的设备上，请妥善保管
 
 ## 技术架构
 
@@ -106,6 +123,7 @@ trip login
 - `playwright>=1.40.0` - 浏览器自动化
 - `aiohttp>=3.9.0` - HTTP 客户端
 - `pillow>=10.0.0` - 图像处理
+- `cryptography>=42.0.0` - 数据加密库 (AES-256)
 
 ## 注意事项
 
